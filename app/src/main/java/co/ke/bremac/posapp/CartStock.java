@@ -1,6 +1,7 @@
 package co.ke.bremac.posapp;
 
 import co.ke.bremac.posapp.cart.Cart;
+import co.ke.bremac.posapp.cart.NativeCheckoutPolicy;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -10,6 +11,10 @@ final class CartStock {
     }
 
     static void verify(BaseActivity activity, Runnable success) {
+        verify(activity, false, success);
+    }
+
+    static void verify(BaseActivity activity, boolean allowExistingPayments, Runnable success) {
         try {
             String location = activity.session.locationId;
             JSONArray items = new JSONArray();
@@ -27,7 +32,13 @@ final class CartStock {
                             activity.showError("The cart or location changed. Check stock again before continuing.");
                             return;
                         }
-                        JSONArray stock = result.getJSONObject("data").getJSONArray("items");
+                        JSONObject data = result.getJSONObject("data");
+                        if (NativeCheckoutPolicy.requiresWebPos(data.optBoolean("native_sale_requires_web_pos", false),
+                                allowExistingPayments, !activity.session.cart.payments.isEmpty())) {
+                            activity.showError("Business Central pricing requires the website POS. Open POS in the app before collecting payment. Quick Sale cart items are not transferred.");
+                            return;
+                        }
+                        JSONArray stock = data.getJSONArray("items");
                         for (Cart.Line line : activity.session.cart.lines) {
                             boolean found = false;
                             for (int i = 0; i < stock.length(); i++) {

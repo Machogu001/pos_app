@@ -412,7 +412,7 @@ public class CheckoutActivity extends BaseActivity {
 
     private void submitSale(String status) {
         if ("final".equals(status)) {
-            CartStock.verify(this, () -> submitCheckedSale(status));
+            CartStock.verify(this, true, () -> submitCheckedSale(status));
         } else {
             submitCheckedSale(status);
         }

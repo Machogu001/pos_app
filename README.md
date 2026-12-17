@@ -11,7 +11,7 @@ Backend repository: [Machogu001/Pos](https://github.com/Machogu001/Pos).
 See the backend's [system mobile guide and API contract](https://github.com/Machogu001/Pos/blob/main/docs/MOBILE_API.md)
 and [installation runbook](https://github.com/Machogu001/Pos/blob/main/INSTALLATION.md).
 
-Current app version: **2.12.4** (Android version code **20**). Android **8.0
+Current app version: **2.12.6** (Android version code **46**). Android **8.0
 (API 26)** or newer and an internet connection are required. This app does not
 provide offline sales or queued offline synchronization.
 
@@ -76,6 +76,16 @@ button. Native Quick sale is not a replacement for every full website feature.
 Embedded pages hide the website's duplicate navigation while retaining its
 forms, filters, exports and print flow. Their appearance depends on the website
 and the phone's WebView.
+
+When Business Central pricing checkout is enabled for the business, use the
+embedded **POS** instead of native Quick sale. Native cart items do not transfer
+to the website. The server blocks new native M-Pesa prompts in this mode.
+Existing Quick Sale carts and confirmed payments are not cleared by the
+redirect, but remain in memory only. If an existing paid sale cannot be
+completed, contact an administrator rather than charging the customer again.
+Deploy the updated backend before using this app behavior.
+When the POS runs standalone, or Business Central pricing checkout is disabled,
+native Quick sale and its normal stock checks and payment methods remain available.
 
 ## Business locations
 

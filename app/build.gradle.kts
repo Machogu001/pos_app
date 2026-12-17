@@ -57,7 +57,7 @@ android {
         minSdk = 26
         targetSdk = 37
         versionCode = resolvedVersionCode
-        versionName = "2.12.5"
+        versionName = "2.12.6"
     }
 
     signingConfigs {
@@ -103,5 +103,4 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
 }
-
 

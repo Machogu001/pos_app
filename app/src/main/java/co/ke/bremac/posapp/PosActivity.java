@@ -61,11 +61,43 @@ public class PosActivity extends BaseActivity {
         if (!ensureAccess(session.permissions.sellCreate)) {
             return;
         }
+        if (session.nativeSaleRequiresWebPos && session.cart.payments.isEmpty()) {
+            runAsync("Checking checkout settings...", () -> session.api().me(), result -> {
+                session.applyMe(result.getJSONObject("data"));
+                if (!ensureAccess(session.permissions.sellCreate)) {
+                    return;
+                }
+                if (session.nativeSaleRequiresWebPos && session.cart.payments.isEmpty()) {
+                    showWebPosRequired();
+                } else {
+                    startQuickSale();
+                }
+            });
+        } else {
+            startQuickSale();
+        }
+    }
+
+    private void showWebPosRequired() {
+        new AlertDialog.Builder(this)
+                .setTitle("Use website POS")
+                .setMessage("Business Central pricing requires the website POS. Existing Quick Sale cart items will not be transferred.")
+                .setPositiveButton("Open POS", (dialog, which) -> {
+                    startActivity(new Intent(this, WebPosActivity.class));
+                    finish();
+                })
+                .setNegativeButton("Cancel", (dialog, which) -> finish())
+                .setOnCancelListener(dialog -> finish())
+                .show();
+    }
+
+    private void startQuickSale() {
         setScreenTitle("Quick sale");
         buildBottomBar();
         render();
         loadPaymentMethods();
-        if (!session.cart.lines.isEmpty()) {
+        if (!session.cart.lines.isEmpty()
+                && !(session.nativeSaleRequiresWebPos && !session.cart.payments.isEmpty())) {
             repriceCart();
         }
     }

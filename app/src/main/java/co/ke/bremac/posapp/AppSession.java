@@ -38,6 +38,7 @@ public class AppSession implements ApiClient.TokenProvider {
     public Business business = Business.fromJson(null);
     public User user = User.fromJson(null);
     public Permissions permissions = new Permissions(null);
+    public boolean nativeSaleRequiresWebPos;
     public Register register;
     public Customer selectedCustomer;
     public List<Location> locations = new ArrayList<>();
@@ -125,6 +126,7 @@ public class AppSession implements ApiClient.TokenProvider {
         user = User.fromJson(null);
         business = Business.fromJson(null);
         permissions = new Permissions(null);
+        nativeSaleRequiresWebPos = false;
         register = null;
         allLocations = false;
         prefs.edit().remove("all_locations").apply();
@@ -187,6 +189,7 @@ public class AppSession implements ApiClient.TokenProvider {
         user = User.fromJson(data.optJSONObject("user"));
         business = Business.fromJson(data.optJSONObject("business"));
         permissions = new Permissions(data.optJSONObject("permissions"));
+        nativeSaleRequiresWebPos = data.optBoolean("native_sale_requires_web_pos", false);
         register = Register.fromJson(data.optJSONObject("register"));
         locations = Json.list(data.optJSONArray("locations"), Location::fromJson);
         boolean known = false;
